@@ -1,33 +1,47 @@
-footer , header{
-    max-width: 100%;
-    text-align: center;
-}
-.flex{
-    display: flex;
-    border: 1px solid #000;
-    padding: 10px;
-   justify-content: space-between;
-}
-.nav{
-    display: flex;
-}
-a {
-    text-decoration: none;
-}
-.box{
-    background-color: aqua;
+:root{ --brand: #2f9e44; --muted: #6c757d }
 
-}
-@media screen and ( max-width: 600px){
-    .flex{
-    flex-direction: column;
-    }
-    .nav{
-        flex-direction: column;
-    }
-    
+*{ box-sizing: border-box }
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f6fbf7;
+  color:#222;
 }
 
+/* Layout wrappers */
+.wrap{ max-width:1100px; margin:0 auto; padding:1.25rem }
 
- 
- 
+/* Header (centered, standalone) */
+.hdr{ background: linear-gradient(90deg, rgba(47,158,68,.95), rgba(47,158,68,.85)); color:#fff }
+.hdr .header-inner{ display:flex; align-items:center; justify-content:center; padding:1rem }
+.hdr .brand{ font-weight:700; font-size:1.25rem }
+
+/* Navigation bar (separate) */
+.nav-wrap{ background:#fff; border-bottom:1px solid rgba(0,0,0,.06) }
+.nav{ padding:.5rem 0 }
+.nav ul{ list-style:none; margin:0; padding:0; display:flex; gap:1rem; justify-content:center }
+.nav a{ color:var(--brand); text-decoration:none; padding:.35rem .6rem; border-radius:.35rem }
+.nav a:hover, .nav a.active{ background:rgba(47,158,68,.08) }
+
+/* Main layout */
+.layout{ display:flex; gap:1.5rem; align-items:flex-start; margin-top:1.25rem }
+.card{ background:#fff; border-radius:.5rem; padding:1rem; box-shadow:0 6px 18px rgba(0,0,0,.06) }
+.sidebar{ width:260px }
+.nav-list{ list-style:none; padding:0; margin:0 }
+.link-cta{ display:inline-block; background:var(--brand); color:#fff; padding:.35rem .6rem; border-radius:.35rem; text-decoration:none }
+.muted{ color:var(--muted) }
+
+.content{ flex:1 }
+.hero{ display:flex; gap:1rem; align-items:center }
+.hero img{ width:140px; height:120px; object-fit:cover; border-radius:.5rem }
+
+.note{ margin-top:1rem; color:var(--muted); text-align:center }
+.ftr{ padding:.8rem 0; margin-top:1.5rem; color:var(--muted); text-align:center; background-color:#fdf; border-top:1px solid rgba(0,0,0,.06) }
+
+/* Simple buttons */
+.btn{ display:inline-block; font-weight:600; padding:.45rem .7rem; border-radius:.4rem; text-decoration:none }
+.small{ padding:.3rem .5rem; font-size:.9rem }
+
+/* Responsive: stack layout and make nav vertical on small screens */
+@media (max-width:900px){ .layout{ flex-direction:column } .sidebar{ width:100% } }
+@media (max-width:600px){ .nav ul{ flex-direction:column; gap:.5rem; align-items:flex-start } .hero{ flex-direction:column; align-items:flex-start } .hero img{ width:100%; height:auto } }
